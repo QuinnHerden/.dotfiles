@@ -73,13 +73,13 @@ The integrated home toggles also default their target user to `config.user.name`
 Package selection is a data table plus one generator. No per-platform wrapper modules.
 
 - **`categories.nix`** — the single list of categories: `comms dev experimental extra infra ops sec`. Adding a category means adding its data file and this entry.
-- **`<category>.nix`** — a data file per category. Each is an attrset of selector functions: `common`, `linux`, `linuxX86`, optionally `heavy` and `linuxGui`, plus a `darwin` attrset of `{ brews; casks; masApps; }`. Only `ops` declares `heavy` and `linuxGui` today.
+- **`<category>.nix`** — a data file per category. Each is an attrset of selector functions: `common`, `linux`, `linuxX86`, optionally `heavy`, `linuxGui` and `darwinNix` (macOS-only nix packages, for apps with no usable cask), plus a `darwin` attrset of `{ brews; casks; masApps; }`. Only `ops` declares `heavy` and `linuxGui` today; only `extra` declares `darwinNix` (freetube).
 - **`mkPackageModule.nix`** — `{ category, platform } -> module`. It generates an option named `${category}Packages` and a `config` that writes the selected packages to the platform's sink:
   - `platform = "home"` -> `home.packages`
   - `platform = "nixos"` -> `environment.systemPackages`
-  - `platform = "darwin"` -> `environment.systemPackages` (the `common` set) plus `homebrew.{brews,casks,masApps}`
+  - `platform = "darwin"` -> `environment.systemPackages` (`common` + `darwinNix`) plus `homebrew.{brews,casks,masApps}`
 
-Toggles are driven by the **shape of the data, not the category name**: `hasToggles = (pkg ? heavy || pkg ? linuxGui) && (platform == "home" || platform == "nixos")`. When true, the generator adds `enableGui` and `enableHeavy` options (default `true`) that pull in `linuxGui` / `heavy`. The generator holds no category-specific knowledge, so a new heavy/GUI category gets the toggles for free.
+Toggles are driven by the **shape of the data, not the category name**: `hasHeavy = pkg ? heavy && isLinux` and `hasGui = pkg ? linuxGui && isLinux` (home or nixos). Each adds its own option (`enableHeavy`, `enableGui`, default `true`) that pulls in `heavy` / `linuxGui`. The generator holds no category-specific knowledge, so a new heavy/GUI category gets the toggles for free.
 
 Three tiny aggregators map the generator over every category for their platform: `home/standalone/default.nix` (home), `system/nixos/packages/default.nix` (nixos), `system/darwin/packages/default.nix` (darwin). A host then enables the categories it wants:
 

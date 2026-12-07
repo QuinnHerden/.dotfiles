@@ -59,6 +59,14 @@
     pkgs: with pkgs; [
     ];
 
+  # macOS-only nix packages. freetube: its Homebrew cask was disabled 2026-09-01 (fails
+  # Gatekeeper); nixpkgs builds it for aarch64-darwin. nix-darwin puts GUI apps in
+  # /Applications/Nix Apps, and they update with the flake's nixpkgs pin.
+  darwinNix =
+    pkgs: with pkgs; [
+      freetube
+    ];
+
   darwin = {
     brews = [
       "autotrace"

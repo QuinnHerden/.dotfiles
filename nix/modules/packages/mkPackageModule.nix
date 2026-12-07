@@ -4,7 +4,7 @@
 #
 #   platform = "home"   -> home.packages              (home-manager)
 #   platform = "nixos"  -> environment.systemPackages (NixOS)
-#   platform = "darwin" -> environment.systemPackages (pkg.common) + homebrew
+#   platform = "darwin" -> environment.systemPackages (pkg.common + pkg.darwinNix) + homebrew
 #
 # The home and nixos modules of the same category share an option name but write
 # to different sinks; they never coexist on one host (a host is one platform), so
@@ -30,8 +30,8 @@ let
   opt = config.${name};
 
   # A category gets a heavy/GUI toggle for each of those attrs its data declares,
-  # and only on the linux platforms (home, nixos); darwin installs the common set
-  # with no split. Keyed off the data shape, not the name, so the helper holds no
+  # and only on the linux platforms (home, nixos); darwin installs common (+ darwinNix)
+  # with no toggles. Keyed off the data shape, not the name, so the helper holds no
   # category-specific knowledge.
   isLinux = platform == "home" || platform == "nixos";
   hasHeavy = pkg ? heavy && isLinux;
@@ -73,7 +73,8 @@ in
       { environment.systemPackages = linuxSelection; }
     else
       {
-        environment.systemPackages = pkg.common pkgs;
+        environment.systemPackages =
+          (pkg.common pkgs) ++ (lib.optionals (pkg ? darwinNix) (pkg.darwinNix pkgs));
         homebrew = {
           inherit (pkg.darwin) brews casks masApps;
         };
