@@ -28,6 +28,10 @@
     # automatic_backups/ is already gitignored.
     ".config/karabiner".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/files/config/karabiner";
+
+    # Single file, not the dir: beets writes library.db and import.log beside it.
+    ".config/beets/config.yaml".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/files/config/beets/config.yaml";
   };
 
 }

@@ -1,0 +1,47 @@
+include: [local.yaml]
+library: ~/.config/beets/library.db
+
+import:
+  copy: yes
+  move: no
+  write: yes
+  incremental: yes
+  incremental_skip_later: yes
+  log: ~/.config/beets/import.log
+  duplicate_action: skip
+
+match:
+  strong_rec_thresh: 0.15
+  preferred:
+    media: ['CD', 'Digital Media|File']
+    original_year: yes
+
+paths:
+  default: $albumartist/$album%aunique{} ($original_year)/%if{$multidisc,$disc-}$track $title
+  singleton: Non-Album/$artist/$title
+  comp: Compilations/$album%aunique{} ($original_year)/%if{$multidisc,$disc-}$track $title
+
+per_disc_numbering: yes
+
+plugins: musicbrainz inline chroma scrub fetchart embedart lastgenre lyrics duplicates info
+
+item_fields:
+  multidisc: 1 if disctotal > 1 else 0
+
+scrub:
+  auto: yes
+
+fetchart:
+  auto: yes
+
+embedart:
+  auto: yes
+
+lastgenre:
+  auto: yes
+  count: 3
+
+lyrics:
+  auto: yes
+  synced: yes
+  sources: [lrclib]

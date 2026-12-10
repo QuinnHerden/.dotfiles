@@ -63,7 +63,11 @@ CLI tools installed with `uv tool` rather than Nix. Reinstall after a fresh mach
 
 - `uv tool install 'beets[chroma,lastgenre,lyrics]>=2.4'`
 
-  The extras are needed for the `chroma`, `lastgenre`, and `lyrics` plugins to load. `chroma` needs `fpcalc` and `badfiles` needs `flac`, both from Nix (`chromaprint` and `flac` in `extra.nix`). Not from nixpkgs because the pinned beets (2.3.1) predates the `musicbrainz` plugin, added in beets 2.4.
+  The extras are needed for the `chroma`, `lastgenre`, and `lyrics` plugins to load. `chroma` needs `fpcalc` and `badfiles` needs `flac`, both from Nix (`chromaprint` and `flac` in `extra.nix`). beets itself comes from uv, not nixpkgs, because the pinned nixpkgs beets (2.3.1) predates the `musicbrainz` plugin added in 2.4.
+
+- Create `~/.config/beets/local.yaml` with `directory: /path/to/music/library`
+
+  Untracked because the library path is machine-specific. `config.yaml` pulls it in via `include`.
 
 ### System
 
