@@ -61,9 +61,9 @@ for additional keys:
 
 CLI tools installed with `uv tool` rather than Nix. Reinstall after a fresh machine setup:
 
-- `uv tool install 'beets[lyrics,lastgenre]' --with pyacoustid`
+- `uv tool install 'beets[chroma,lastgenre,lyrics]>=2.4'`
 
-  The extras and `--with pyacoustid` are needed for the `lyrics`, `lastgenre`, and `chroma` plugins to load. `chroma` also needs `fpcalc`, from the `chromaprint` brew.
+  The extras are needed for the `chroma`, `lastgenre`, and `lyrics` plugins to load. `chroma` needs `fpcalc` and `badfiles` needs `flac`, both from Nix (`chromaprint` and `flac` in `extra.nix`). Not from nixpkgs because the pinned beets (2.3.1) predates the `musicbrainz` plugin, added in beets 2.4.
 
 ### System
 

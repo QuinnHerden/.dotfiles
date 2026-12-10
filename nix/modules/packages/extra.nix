@@ -18,6 +18,7 @@
       whisper-cpp
       yarn
       bat
+      chromaprint
       curlie
       eslint_d
       eza
@@ -63,7 +64,6 @@
   darwin = {
     brews = [
       "autotrace"
-      "chromaprint"
     ];
     casks = [
       "4k-stogram"
