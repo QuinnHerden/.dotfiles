@@ -18,10 +18,12 @@
       whisper-cpp
       yarn
       bat
+      chromaprint
       curlie
       eslint_d
       eza
       ffmpeg
+      flac
       fzf
       gawk
       gh

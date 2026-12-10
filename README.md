@@ -15,7 +15,7 @@ Personal Nix dotfiles: home-manager, nix-darwin, and NixOS across my Mac, my Nix
 | `nix/modules/` | Shared building blocks (`home`, `system`, `packages`). Package data is centralized in `packages/`; one generator (`mkPackageModule`) renders it into the per-platform sink (`home.packages`, `environment.systemPackages`, or homebrew). |
 | `docs/architecture.md` | How it all fits together: the host matrix, module layering, the package generator, the public/private seam, and CI. Read this to fork deeply. |
 | `docs/runbook.md` | Operator how-to: reinstalling, adding a machine, forking. |
-| `files/config/` | App dotfiles: nvim, i3, rofi, qutebrowser, karabiner. |
+| `files/config/` | App dotfiles: nvim, i3, rofi, qutebrowser, karabiner, beets. |
 | `files/home/` | Home-level files, including `.claude/` (the Claude Code setup). |
 | `files/scripts/` | Bootstrap (`.init`, `.switch`, `.update`) and the `dev` Podman wrapper. |
 | `container/` | The dev-container image (Containerfile and entrypoint). |
