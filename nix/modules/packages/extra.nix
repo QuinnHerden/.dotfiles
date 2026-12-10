@@ -22,6 +22,7 @@
       eslint_d
       eza
       ffmpeg
+      flac
       fzf
       gawk
       gh
