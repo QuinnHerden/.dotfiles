@@ -62,6 +62,7 @@
   darwin = {
     brews = [
       "autotrace"
+      "chromaprint"
     ];
     casks = [
       "4k-stogram"
