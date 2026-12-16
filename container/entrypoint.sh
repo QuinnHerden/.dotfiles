@@ -43,8 +43,12 @@ fi
 
 # Writable npm global prefix (Nix store is read-only)
 export NPM_CONFIG_PREFIX=/home/dev/.npm-global
-export PATH="/home/dev/.npm-global/bin:$PATH"
+export PATH="/home/dev/.nix-profile/bin:/home/dev/.npm-global/bin:$PATH"
 mkdir -p /home/dev/.npm-global
+
+# Claude Code now comes from the Nix profile. Remove the npm copy older boxes
+# installed: their home persists, and it would otherwise shadow the pinned build.
+rm -rf /home/dev/.npm-global/lib/node_modules/@anthropic-ai/claude-code /home/dev/.npm-global/bin/claude
 
 # Link external mounts into home. These are mounted outside /home/dev (at
 # /run/*) so the bind mount doesn't shadow them.
@@ -109,23 +113,6 @@ if command -v gh >/dev/null 2>&1; then
   git config --global credential.helper "!gh auth git-credential"
 else
   git config --global --unset-all credential.helper 2>/dev/null || true
-fi
-
-# Install/repair Claude Code (runtime install — cached via npm prefix volume).
-# Intentionally tracks @latest (#125): Claude Code ships frequently and we want
-# the newest CLI, so the image is deliberately not a frozen artifact for this one
-# component (the Nix toolchain is pinned). Bump by restarting the container.
-# claude-code ships a JS stub plus a platform-native optional dependency that is
-# fetched by its postinstall; an interrupted or optional-omitting install leaves
-# `claude` on PATH but non-functional. So verify it actually *runs* (not just
-# that the symlink exists), and (re)install with optional deps if missing/broken.
-if ! claude --version >/dev/null 2>&1; then
-  echo "Installing/repairing Claude Code..."
-  npm install -g --include=optional @anthropic-ai/claude-code@latest || true
-  if ! claude --version >/dev/null 2>&1; then
-    echo "WARNING: Claude Code installed but not runnable — native binary missing." >&2
-    echo "  Retry: npm install -g --include=optional @anthropic-ai/claude-code@latest" >&2
-  fi
 fi
 
 # Detached mode: stay alive for exec sessions.

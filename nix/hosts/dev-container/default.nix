@@ -7,7 +7,7 @@
 let
   # Pinned home-manager from the flake input, so runtime switches use the same
   # version the image was built with and work without refetching nixpkgs.
-  homeManager = inputs.home-manager.packages.${pkgs.system}.home-manager;
+  homeManager = inputs.home-manager.packages.${pkgs.stdenv.hostPlatform.system}.home-manager;
 
   # Re-apply the home-manager config inside a running container without an image
   # rebuild. Deliberately does NOT pull — update/review the dotfiles first:

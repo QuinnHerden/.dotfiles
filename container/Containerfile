@@ -34,7 +34,7 @@ RUN curl --http1.1 -fsSL "https://releases.nixos.org/nix/nix-${NIX_VERSION}/inst
 # CONTAINER_HOST is deliberately NOT baked here. The `dev` launcher sets it only
 # when it mounts the (opt-in) podman socket, so the image is never pre-wired to
 # talk to a socket it isn't given. See files/scripts/dev.
-ENV PATH="/home/dev/.npm-global/bin:/home/dev/.local/bin:/home/dev/.nix-profile/bin:${PATH}" \
+ENV PATH="/home/dev/.nix-profile/bin:/home/dev/.npm-global/bin:/home/dev/.local/bin:${PATH}" \
     NPM_CONFIG_PREFIX=/home/dev/.npm-global \
     CLAUDE_CONFIG_DIR=/home/dev/.dev-state/claude \
     USER=dev \
