@@ -52,8 +52,6 @@
   linux =
     pkgs: with pkgs; [
       feh
-      # Linux only: fails to build on darwin since 26.11 (uses Linux netfilter).
-      netclient
     ];
 
   linuxX86 =
