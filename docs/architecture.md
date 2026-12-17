@@ -10,7 +10,7 @@ The thesis is one line: a machine is data, not code. Every host is an entry in t
 
 `nix/flake.nix` is the whole surface. It holds:
 
-- **inputs.** `nixpkgs` pinned to `nixos-25.05`; `darwin` and `home-manager` follow it. `git-hooks` deliberately does not follow nixpkgs, so the hook tools (nixfmt, deadnix, statix, shellcheck) resolve from its own tested set. `private` is a `flake = false` path input defaulting to `./private-stub` (the public last-mile; see below).
+- **inputs.** `nixpkgs` pinned to `nixos-26.11`; `darwin` (`nix-darwin-26.11`) and `home-manager` (`release-26.11`) track the matching release branches and follow its nixpkgs. `git-hooks` deliberately does not follow nixpkgs, so the hook tools (nixfmt, deadnix, statix, shellcheck) resolve from its own tested set. `private` is a `flake = false` path input defaulting to `./private-stub` (the public last-mile; see below).
 - **`hosts`.** Three groups (`nixos`, `darwin`, `home`), each a map from name to a spec of `{ builder; hostPath; system? }`. The `template` entry in each group is a generic, forkable example.
 - **`mkHost spec`.** Branches on `spec.builder` (`nixos` / `darwin` / `home`) and assembles the module list for that platform. This is the only place a builder is invoked.
 - **`nixosSystemModules hostPath`.** The shared NixOS module list, used by both `mkHost` and the VM boot test, so the test and the real config cannot drift. It includes `(import inputs.private)`, so the VM test exercises the public/private seam against the stub.
@@ -90,6 +90,8 @@ opsPackages.enableHeavy = false;
 devPackages.enable = true;
 ```
 
+`ops.linux` carries `claude-code` (unfree, Anthropic's native binary), so Claude Code comes from nixpkgs on every Linux target: `nix-dots`, `nix-box`, `kali-bug`, and the dev container's home-manager profile. The Mac keeps the Homebrew cask (`extra.nix`), since darwin installs only the `common` set from nixpkgs. The nixpkgs build disables Claude Code's self-updater, so its version moves with `nix/flake.lock`.
+
 The home and nixos modules of a category share an option name but write to different sinks. They never coexist (a host is one platform), so the options do not collide.
 
 ## Public/private seam
@@ -126,7 +128,7 @@ The Containerfile is structured for **content-addressed layer caching** (`#125`)
 
 Tool versions are pinned (`NIX_VERSION=2.34.7`, `PODMAN_COMPOSE_VERSION=1.6.0`); bump deliberately. `CLAUDE_CONFIG_DIR=/home/dev/.dev-state/claude` relocates the whole Claude config dir to the per-container persistent mount, so credentials and sessions survive recreation.
 
-`entrypoint.sh` re-establishes the Claude wiring on each start: it symlinks the static `.claude/*` sources from the dotfiles clone into the config dir (so editing the clone is live), links the shared global memory, links the read-only knowledge mount into both `~/.claude/knowledge` and the config dir (`#181`), persists `gh` auth, and installs `@anthropic-ai/claude-code@latest --include=optional` (intentionally unpinned, unlike the Nix toolchain).
+`entrypoint.sh` re-establishes the Claude wiring on each start: it symlinks the static `.claude/*` sources from the dotfiles clone into the config dir (so editing the clone is live), links the shared global memory, links the read-only knowledge mount into both `~/.claude/knowledge` and the config dir (`#181`), and persists `gh` auth. It installs nothing: Claude Code is in the home-manager profile (`ops.linux`), pinned by the lockfile.
 
 Each box is a persistent host dir, `~/containers/<name>`, bind-mounted as `/home/dev`. On first boot the entrypoint copies the image's skeleton (`/home/dev.skel`) into the mounted dir; subsequent boots preserve existing files and pick up new ones from image rebuilds. Per-box state (Claude creds, gh/git auth) persists at `~/containers/<name>/.dev-state` where `CLAUDE_CONFIG_DIR` points. The launcher uses `--userns=keep-id` and mounts the knowledge library read-only only if the submodule is present.
 

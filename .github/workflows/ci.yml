@@ -50,8 +50,8 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('nix/flake.lock') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-
+          primary-key: nix-v2-eval-${{ runner.os }}-${{ hashFiles('nix/flake.lock') }}
+          restore-prefixes-first-match: nix-v2-eval-${{ runner.os }}-
       # Evaluates every output for every system without building (--no-build),
       # so one x86_64 runner catches broken modules and option mistakes across
       # all hosts (incl. aarch64 and darwin) without cross-compiling. The
@@ -69,8 +69,8 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('nix/flake.lock') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-
+          primary-key: nix-v2-eval-${{ runner.os }}-${{ hashFiles('nix/flake.lock') }}
+          restore-prefixes-first-match: nix-v2-eval-${{ runner.os }}-
       # Run the exact same git-hooks pipeline as the local pre-commit hook, so
       # CI and local commits share one source of truth (nix/flake.nix). Runs
       # from the repo root, so it lints all of nix/ and the shell scripts and
@@ -142,8 +142,8 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
-          primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nix/flake.lock') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-${{ runner.arch }}-
+          primary-key: nix-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nix/flake.lock') }}
+          restore-prefixes-first-match: nix-v2-${{ runner.os }}-${{ runner.arch }}-
       - name: nix build
         env:
           ATTR: ${{ matrix.attr }}
@@ -168,8 +168,8 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
       - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
         with:
-          primary-key: nix-vmtest-${{ hashFiles('nix/flake.lock') }}
-          restore-prefixes-first-match: nix-vmtest-
+          primary-key: nix-v2-vmtest-${{ hashFiles('nix/flake.lock') }}
+          restore-prefixes-first-match: nix-v2-vmtest-
       - name: boot nix-dots in a VM
         run: nix build --no-link -L ./nix#checks.x86_64-linux.nix-dots-boot
 

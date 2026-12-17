@@ -4,7 +4,6 @@
       duckdb
       gnupg
       lazydocker
-      netclient
       ngrok
       podman
       go
@@ -30,7 +29,7 @@
       htop
       httrack
       lazygit
-      neofetch
+      fastfetch
       neovim
       ollama
       openssl
@@ -42,7 +41,7 @@
       pre-commit
       prettierd
       ripgrep
-      thefuck
+      pay-respects
       tmux
       tree
       tree-sitter

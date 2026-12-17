@@ -103,7 +103,7 @@ The box home is mounted at the same host path inside the container, so `docker c
 
 With the socket on, a box can drive the VM's podman daemon to spawn sibling containers, reachable on the host via published ports. The machine is secret-blind, so spawned containers cannot read host secrets. They can read box dirs and the knowledge mount, so never put secrets in a box dir.
 
-The first start installs Claude Code via npm and takes a few seconds. Subsequent starts are near-instant, since the npm cache persists in a named volume.
+Claude Code comes from nixpkgs as part of the box's home-manager profile, pinned by `nix/flake.lock` like the rest of the toolchain.
 
 ### Parallel development
 

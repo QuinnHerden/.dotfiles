@@ -152,7 +152,7 @@
       # opentofu
       tf = "tofu";
 
-      # thefuck
+      # pay-respects
       fuck = "f";
 
       # tmux
@@ -182,7 +182,7 @@
       export PATH="$HOME/.nix-profile/bin:$PATH"
       eza_params=()
       eval "$(fzf --zsh)"
-      eval $(thefuck --alias f)
+      eval "$(pay-respects zsh --alias f)"
 
       # Set DOCKER_HOST for podman on macOS (lazydocker, docker CLI compat)
       if command -v podman >/dev/null 2>&1 && [ "$(uname)" = "Darwin" ]; then

@@ -43,7 +43,7 @@ let
   linuxSelection =
     (pkg.common pkgs)
     ++ (pkg.linux pkgs)
-    ++ (lib.optionals pkgs.stdenv.isx86_64 (pkg.linuxX86 pkgs))
+    ++ (lib.optionals pkgs.stdenv.hostPlatform.isx86_64 (pkg.linuxX86 pkgs))
     ++ (lib.optionals (hasHeavy && opt.enableHeavy) (pkg.heavy pkgs))
     ++ (lib.optionals (hasGui && opt.enableGui) (pkg.linuxGui pkgs));
 in

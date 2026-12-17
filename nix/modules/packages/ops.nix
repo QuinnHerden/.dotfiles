@@ -6,21 +6,21 @@
       dnsutils
       eslint_d
       eza
+      fastfetch
       fzf
       git
       gnugrep
       htop
       lazygit
-      neofetch
       neovim
       openssl
+      pay-respects
       pipx
       postgresql
       posting
       pre-commit
       prettierd
       ripgrep
-      thefuck
       tmux
       tree
       tree-sitter
@@ -39,8 +39,11 @@
       potrace
     ];
 
+  # claude-code is here (not common) so every Linux host and dev container gets
+  # the nixpkgs build, while the Mac keeps its Homebrew cask.
   linux =
     pkgs: with pkgs; [
+      claude-code
       xclip
     ];
 
